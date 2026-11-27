@@ -981,3 +981,29 @@ class TestJohnsonAlgorithm(WeightedTestBase):
         validate_path(self.XG3, 0, 3, 15, nx.johnson(self.XG3)[0][3])
         validate_path(self.XG4, 0, 2, 4, nx.johnson(self.XG4)[0][2])
         validate_path(self.MXG4, 0, 2, 4, nx.johnson(self.MXG4)[0][2])
+
+
+@pytest.mark.parametrize(
+    "func",
+    [
+        nx.multi_source_dijkstra_path,
+        nx.multi_source_dijkstra_path_length,
+        nx.multi_source_dijkstra,
+    ],
+)
+def test_multi_source_dijkstra_accepts_an_iterator(func):
+    G = nx.path_graph(4)
+    assert func(G, iter([0, 1])) == func(G, [0, 1])
+
+
+@pytest.mark.parametrize(
+    "func",
+    [
+        nx.multi_source_dijkstra_path,
+        nx.multi_source_dijkstra_path_length,
+        nx.multi_source_dijkstra,
+    ],
+)
+def test_multi_source_dijkstra_rejects_an_empty_iterator(func):
+    with pytest.raises(ValueError, match="sources must not be empty"):
+        func(nx.path_graph(4), iter(()))

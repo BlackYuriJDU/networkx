@@ -638,6 +638,7 @@ def multi_source_dijkstra_path_length(G, sources, cutoff=None, weight="weight"):
     multi_source_dijkstra
 
     """
+    sources = list(sources)
     if not sources:
         raise ValueError("sources must not be empty")
     for s in sources:
@@ -747,6 +748,7 @@ def multi_source_dijkstra(G, sources, target=None, cutoff=None, weight="weight")
     multi_source_dijkstra_path_length
 
     """
+    sources = list(sources)
     if not sources:
         raise ValueError("sources must not be empty")
     for s in sources:
